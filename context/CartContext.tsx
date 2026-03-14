@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useState } from "react"
 import { CartItem } from "@/types/cart"
+import Swal from "sweetalert2"
 
 interface CartContextType {
   items: CartItem[]
@@ -16,6 +17,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const addItem = (item: CartItem) => {
     setItems((prev) => [...prev, item])
+      Swal.fire({
+        icon: "success",
+        title: "Added to Cart",
+        text: `The item has been added to your cart.`,
+      })
   }
 
   const removeItem = (id: number) => {

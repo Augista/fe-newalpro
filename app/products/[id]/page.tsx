@@ -5,6 +5,7 @@ import Image from "next/image"
 import { useProduct } from "@/hooks/useProduct"
 import { Button } from "@/components/ui/Button"
 import { useCart } from "@/context/CartContext"
+import { Star, ShoppingCart } from "lucide-react"
 
 export default function ProductDetailPage() {
   const { id } = useParams()
@@ -41,7 +42,10 @@ export default function ProductDetailPage() {
         <h1 className="text-2xl font-bold">{data.title}</h1>
 
         <p className="text-gray-600 mt-4">{data.description}</p>
-
+        <div className="flex items-center mt-4">
+          <Star className="text-amber-500 fill-current" />
+          <span className="text-gray-600 ml-2">{data.rating.rate}</span>
+        </div>
         <p
           className="
           mt-6
@@ -62,10 +66,13 @@ export default function ProductDetailPage() {
                 price: data.price,
                 image: data.image,
                 quantity: 1,
-              })
+              }) 
             }
           >
-            Add to Cart
+            <div className="mr-2 flex items-center gap-1">
+              <ShoppingCart /> 
+              <p>Add to Cart </p>
+            </div>
           </Button>
         </div>
       </div>

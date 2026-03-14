@@ -10,11 +10,11 @@ export default function CategoriesPage() {
     <div>
       <h1 className="text-2xl font-bold mb-4">Categories</h1>
 
-      <ul>
+      {/* <ul>
         {data?.map((c: Category) => (
           <li key={c.id}>{c.name}</li>
         ))}
-      </ul>
+      </ul> */}
     </div>
   )
 }
